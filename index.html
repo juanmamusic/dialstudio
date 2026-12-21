@@ -162,6 +162,12 @@ a{color:inherit}
 .arrow{position:absolute;z-index:3;bottom:2.2rem;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(10px);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s,border-color .3s,transform .3s var(--ease)}
 .arrow:hover{background:var(--accent);border-color:var(--accent);color:#111;transform:scale(1.06)}
 .arrow.prev{left:4vw}.arrow.next{right:4vw}
+@media (max-width:991.98px){.caption{padding-bottom:5.2rem}.arrow{bottom:1.4rem}.hero-foot{display:none!important}}
+@media (min-width:768px) and (max-width:991.98px){.hero{min-height:auto}.stage{flex:none;height:calc(var(--cover) + 160px);margin-top:1rem}}
+@media (hover:none),(pointer:coarse){
+  .play-dot{left:auto;right:-12px;bottom:-14px}
+  .hero-foot .hint{display:none}
+}
 .hero-foot{position:absolute;bottom:1rem;left:0;right:0;display:flex;justify-content:space-between;padding:0 4vw;color:var(--muted);pointer-events:none}
 .hint{color:var(--muted)}
 
@@ -198,6 +204,7 @@ a{color:inherit}
   .panel-card{height:min(760px,calc(100svh - 2rem))}
   .p-row{min-height:100%}
 }
+#scFrame.sc-visible{position:static;left:auto;width:100%;height:166px;opacity:1;pointer-events:auto;display:block}
 #scFrame{position:fixed;left:-10000px;top:0;width:320px;height:160px;border:0;opacity:0;pointer-events:none}
 .p-media{margin:.4rem 0 1.2rem}
 .player{border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.22);overflow:hidden}
@@ -298,10 +305,15 @@ footer img{height:110px;width:auto}
   .chip{padding:.4rem .55rem;font-size:.6rem}
   .trk{grid-template-columns:36px 1fr auto;padding:1.1rem .3rem}
   .trk .go{width:38px;height:38px}
-  .play-dot{left:auto;right:-10px;bottom:-14px}
   .panel{padding:0}
   .panel-card{border-radius:0;max-height:100svh;height:100svh}
-  .p-visual{max-width:280px}
+  .p-visual{max-width:230px}
+  .p-visual.is-video{max-width:none}
+  .p-row{padding-top:3.6rem!important}
+  .v-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+  .v-item::after{top:auto;left:auto;right:8px;top:8px;margin:0;width:26px;height:26px}
+  .pl-list{max-height:none}
+  .p-title{font-size:2.6rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -544,7 +556,8 @@ S.forEach((s,i)=>{const c=document.createElement('button');c.className='chip';c.
 
 function sizes(){
   const vw=innerWidth, vh=innerHeight;
-  const cover=Math.round(Math.max(210,Math.min(420, vw*(vw<768?.58:.3), vh*(vw<768?.44:.48))));
+  const touch=!matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const cover=Math.round(Math.max(210,Math.min(vw<768?380:460, vw*(vw<768?.62:(touch&&vw<1200?.48:.3)), vh*(vw<768?.44:.48))));
   const r=document.documentElement.style;
   r.setProperty('--cover',cover+'px');
   r.setProperty('--spine',Math.round(Math.max(26,cover*.11))+'px');
@@ -655,6 +668,7 @@ let W=null, scSet=null, sounds=[], curIdx=-1, playing=false, scLoading=false;
 const fmt=ms=>{const t=Math.round((ms||0)/1000);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
 const icPlay='<svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg>', icPause='<svg viewBox="0 0 10 12"><path d="M0 0h3.5v12H0zM6.5 0H10v12H6.5z"/></svg>';
 function renderMedia(s){
+  const f=document.getElementById('scFrame'); if(f&&f.classList.contains('sc-visible')){f.classList.remove('sc-visible');document.body.appendChild(f)}
   const box=$('#pMedia'); box.innerHTML='';
   if(!s.sc){return}
   const audio=`<div class="player"><div class="pl-top"><span class="mono">Escucha el portafolio</span><a class="mono" href="${SC_URL(s.sc)}" target="_blank" rel="noopener">SoundCloud ↗</a></div><ol class="pl-list" id="plList"><li class="pl-msg">Cargando pistas…</li></ol></div>`;
@@ -670,9 +684,19 @@ function renderList(){
   const ol=$('#plList'); if(!ol) return;
   if(!sounds.length){ol.innerHTML='<li class="pl-msg">Cargando pistas…</li>';return}
   ol.innerHTML=sounds.map((t,i)=>`<li><button class="pl-item${i===curIdx?' cur':''}${i===curIdx&&playing?' playing':''}" data-i="${i}"><span class="pl-ic">${i===curIdx&&playing?icPause:icPlay}</span><span class="pl-t">${(t.title||'Pista '+(i+1)).replace(/</g,'&lt;')}</span><span class="pl-d">${t.duration?fmt(t.duration):''}</span><span class="pl-bar"><i></i></span></button></li>`).join('');
-  ol.querySelectorAll('.pl-item').forEach(b=>b.onclick=()=>{const i=+b.dataset.i; closeVideo(); if(i===curIdx){W.toggle()} else {curIdx=i; W.skip(i)}});
+  ol.querySelectorAll('.pl-item').forEach(b=>b.onclick=()=>{const i=+b.dataset.i; closeVideo(); if(i===curIdx){W.toggle()} else {curIdx=i; W.skip(i)} watchPlay()});
 }
-function setPlaying(v){playing=v; panel.classList.toggle('is-playing',v); renderList()}
+let playTimer=null;
+function watchPlay(){
+  clearTimeout(playTimer);
+  playTimer=setTimeout(()=>{ if(playing) return;
+    // el navegador bloqueó la reproducción remota (común en iPhone): mostramos el reproductor oficial
+    const f=document.getElementById('scFrame'), host=$('#plList'); if(!f||!host) return;
+    f.classList.add('sc-visible'); host.parentElement.appendChild(f);
+    const m=document.createElement('p'); m.className='pl-msg'; m.textContent='Tu navegador pide tocar play directamente en el reproductor:'; host.parentElement.insertBefore(m,f);
+  },2500);
+}
+function setPlaying(v){if(v)clearTimeout(playTimer);playing=v; panel.classList.toggle('is-playing',v); renderList()}
 function scFail(){const ol=$('#plList'); if(ol&&!sounds.length) ol.innerHTML=`<li class="pl-msg">No se pudo cargar el reproductor. <a href="${SC_URL(scSet)}" target="_blank" rel="noopener">Escúchalo en SoundCloud ↗</a></li>`}
 function fetchSounds(tries=0){
   W.getSounds(list=>{sounds=list||[]; renderList(); if(sounds.some(t=>!t.title)&&tries<4) setTimeout(()=>fetchSounds(tries+1),900)});
@@ -702,6 +726,8 @@ function playVideo(i){
   const box=$('#pVisual'); box.classList.add('is-video');
   box.innerHTML=`<div class="p-video"><video src="${vSrc(v[2])}" poster="${vThumb(v[2])}" controls autoplay playsinline></video></div><div class="p-vcap"><span><b>${v[0]}</b> · ${v[1]}</span><button class="mono" id="vBack">Volver a la portada</button></div>`;
   $('#vBack').onclick=closeVideo;
+  const vid=box.querySelector('video'); vid.play().catch(()=>{});
+  if(innerWidth<992) box.scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelectorAll('.v-item').forEach((b,j)=>b.classList.toggle('cur',j===i));
 }
 function closeVideo(){
