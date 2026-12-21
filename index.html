@@ -75,7 +75,8 @@ a{color:inherit}
 .stage{position:relative;flex:1;display:flex;align-items:center;padding-bottom:calc(var(--cover) * .3);touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:calc(var(--cover) + 60px)}
 .shelf{position:absolute;top:-220px;bottom:-220px;left:0;right:0;pointer-events:none;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .stage.no-anim .rec,.stage.no-anim .rec *{transition:none!important}
-.track{position:relative;width:100%;height:var(--cover);transform-style:preserve-3d;pointer-events:auto;perspective:1300px}
+.track{position:relative;width:100%;height:var(--cover);transform-style:preserve-3d;pointer-events:none;perspective:1300px}
+.track .rec{pointer-events:auto}
 /* Cover flow: el disco activo de frente, los demás inclinados */
 .rec{--t:calc(var(--cover) * .065);position:absolute;left:50%;top:0;width:var(--cover);height:var(--cover);margin-left:calc(var(--cover) / -2);padding:0;border:0;background:none;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .75s var(--ease);will-change:transform}
 /* lomo del disco: caras laterales en 3D con el nombre del servicio */
@@ -986,7 +987,8 @@ let lbx=null; lb.addEventListener('touchstart',e=>lbx=e.touches[0].clientX,{pass
   }
   h.addEventListener('pointerover',ev=>{if(ev.target.closest('em')){hot=true; if(!raf) raf=requestAnimationFrame(frame)}});
   h.addEventListener('pointerout',ev=>{if(ev.target.closest('em')) hot=false});
-  h.addEventListener('click',ev=>{if(ev.target.closest('em')){until=performance.now()+1400}});   // en móvil: toque
+  h.addEventListener('click',ev=>{if(ev.target.closest('em')){until=performance.now()+1400; e0=em(); if(e0) e0.classList.add('zap'); if(!raf) raf=requestAnimationFrame(frame)}});
+  let e0=null;   // en móvil: toque
   // chispa espontánea cada pocos segundos mientras está en pantalla
   const io2=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ if(!raf) raf=requestAnimationFrame(frame) } }),{threshold:.3}); io2.observe(h);
   setInterval(()=>{const r=h.getBoundingClientRect(); if(r.bottom>0&&r.top<innerHeight&&!hot) until=performance.now()+260+Math.random()*240},3200);
