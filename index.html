@@ -59,7 +59,7 @@ a{color:inherit}
 .stage.no-anim .track,.stage.no-anim .rec,.stage.no-anim .rec *{transition:none!important}
 
 .rec{position:relative;flex:0 0 auto;width:var(--spine);height:var(--cover);padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:width .8s var(--ease),transform .8s var(--ease);transform-style:preserve-3d}
-.rec.is-active{width:calc(var(--cover) + var(--peek));cursor:zoom-in}
+.rec.is-active{width:calc(var(--cover) + var(--peek));cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23121110' fill-opacity='.85' stroke='%23efe8db' stroke-width='1.5'/%3E%3Cpath d='M19 15l14 9-14 9z' fill='%23efe8db'/%3E%3C/svg%3E") 24 24, pointer}
 .rec.left .spine{transform:rotateY(24deg);transform-origin:right center}
 .rec.right .spine{transform:rotateY(-24deg);transform-origin:left center}
 .rec:not(.is-active):hover .spine{transform:translateY(-14px) rotateY(0)}
@@ -90,18 +90,16 @@ a{color:inherit}
 .rec.is-active .halo{opacity:.75;transform:scale(1);animation:halo 3.2s ease-in-out infinite}
 @keyframes halo{50%{opacity:.5;transform:scale(.94)}}
 /* play en la etiqueta */
-.label-play{position:absolute;z-index:2;inset:0;display:grid;place-items:center;border-radius:50%;opacity:0;transform:scale(.6);transition:opacity .4s .3s,transform .5s var(--ease) .3s}
+.label-play{display:none;position:absolute;z-index:2;inset:0;display:grid;place-items:center;border-radius:50%;opacity:0;transform:scale(.6);transition:opacity .4s .3s,transform .5s var(--ease) .3s}
 .label-play i{width:46%;aspect-ratio:1;border-radius:50%;background:rgba(18,17,15,.82);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.5)}
 .label-play svg{width:34%;fill:#fff;margin-left:8%}
 .disc .label img{transition:opacity .4s}
 @media (hover:hover) and (pointer:fine){
   .rec.is-active .vinyl{transform:translateX(calc(var(--peek) * .42))}
-  .rec.is-active:hover .vinyl{transform:translateX(calc(var(--cover) * .56))}
+  .rec.is-active:hover .vinyl{transform:translateX(calc(var(--cover) * .47))}
   .rec.is-active .halo{opacity:.45}
   .rec.is-active:hover .halo{opacity:1;transform:scale(1.12);animation:none}
   .rec.is-active:hover .vinyl .disc{animation-duration:1.8s}
-  .rec.is-active:hover .label-play{opacity:1;transform:none}
-  .rec.is-active:hover .disc .label img{opacity:.35}
   .play-dot{display:none!important}
 }
 .label-play i{animation:none}
