@@ -296,6 +296,16 @@ section.block{padding:clamp(5rem,10vw,9rem) 0;position:relative}
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.6rem 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .marquee-in{display:flex;gap:3rem;width:max-content;animation:mq 38s linear infinite}
 .marquee:hover .marquee-in{animation-play-state:paused}
+/* marcas: logos en blanco (filtro sobre los originales) */
+.brands{padding:1.8rem 0}
+.brands .marquee-in{gap:clamp(2.5rem,5vw,4.5rem);align-items:center;animation-direction:reverse;animation-duration:55s}
+.brand-logo{flex:none;height:clamp(34px,4vw,48px);width:auto;max-width:150px;object-fit:contain;mix-blend-mode:screen;opacity:.78;transition:opacity .3s}
+.brand-logo.w{filter:grayscale(1) brightness(.6) contrast(30)}
+.brand-logo.d{filter:grayscale(1) invert(1) contrast(30)}
+.brand-name{flex:none;font-family:var(--display);font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:.04em;color:var(--ink);opacity:.78;white-space:nowrap}
+.brands .marquee-in span::after{display:none}
+.brands:hover .brand-logo,.brands:hover .brand-name{opacity:.55}
+.brands .brand-logo:hover,.brands .brand-name:hover{opacity:1}
 .marquee-in span{font-family:var(--display);font-size:clamp(2rem,5vw,3.6rem);white-space:nowrap;display:flex;align-items:center;gap:3rem}
 .marquee-in span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent)}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -408,6 +418,11 @@ footer img{height:110px;width:auto}
     <h2 class="display m-0" style="font-size:clamp(2.6rem,6vw,4.6rem)" data-i18n="artists.h">Han sonado aquí</h2>
   </div>
   <div class="marquee rv"><div class="marquee-in" id="marquee"></div></div>
+  <div class="container-xl mt-5 pt-4 mb-4 rv">
+    <p class="mono kicker mb-2" data-i18n="k.brands">Marcas</p>
+    <h2 class="display m-0" style="font-size:clamp(2.2rem,5vw,3.8rem)" data-i18n="brands.h">Marcas con las que hemos trabajado</h2>
+  </div>
+  <div class="marquee brands rv"><div class="marquee-in" id="brands"></div></div>
 </section>
 
 <!-- CONTACTO -->
@@ -528,7 +543,7 @@ const T={
   'chips.aria':'Servicios','stage.aria':'Servicios de Dial Estudio','prev.aria':'Servicio anterior','next.aria':'Servicio siguiente',
   'hint':'Lleva el mouse a los bordes para recorrer · clic en el disco para abrir','k.studio':'El estudio',
   'manifesto':'Un espacio íntimo de <em>energía creativa</em> para el arte sonoro — sonido a todo <span class="color-word"><span>c</span><span>o</span><span>l</span><span>o</span><span>r</span></span>',
-  'k.artists':'Artistas','artists.h':'Han sonado aquí','k.contact':'Contacto','contact.h':'¿Qué vamos a grabar?',
+  'k.artists':'Artistas','k.brands':'Marcas','brands.h':'Marcas con las que hemos trabajado','artists.h':'Han sonado aquí','k.contact':'Contacto','contact.h':'¿Qué vamos a grabar?',
   'contact.p':'Artistas, bandas, agencias, productores e ingenieros: cuéntanos tu proyecto y te respondemos con una propuesta.',
   'c.mail':'correo','c.studio':'estudio','c.addr':'San Cristóbal, zona 8 de Mixco, Guatemala','c.social':'redes',
   'f.name':'Nombre','f.name.ph':'Tu nombre o proyecto','f.mail':'Correo','f.mail.ph':'tu@correo.com','f.type':'Soy',
@@ -545,7 +560,7 @@ const T={
   'chips.aria':'Services','stage.aria':'Dial Estudio services','prev.aria':'Previous service','next.aria':'Next service',
   'hint':'Move the mouse to the edges to browse · click the record to open','k.studio':'The studio',
   'manifesto':'An intimate space of <em>creative energy</em> for sound art — sound in full <span class="color-word"><span>c</span><span>o</span><span>l</span><span>o</span><span>r</span></span>',
-  'k.artists':'Artists','artists.h':'Heard here','k.contact':'Contact','contact.h':'What are we recording?',
+  'k.artists':'Artists','k.brands':'Brands','brands.h':'Brands we’ve worked with','artists.h':'Heard here','k.contact':'Contact','contact.h':'What are we recording?',
   'contact.p':'Artists, bands, agencies, producers and engineers: tell us about your project and we’ll reply with a proposal.',
   'c.mail':'email','c.studio':'studio','c.addr':'San Cristóbal, Zone 8, Mixco, Guatemala','c.social':'social',
   'f.name':'Name','f.name.ph':'Your name or project','f.mail':'Email','f.mail.ph':'you@email.com','f.type':'I am',
@@ -575,7 +590,7 @@ T.de={'doc.title':'Dial Estudio — Sound in voller Farbe · Boutique-Tonstudio 
   'chips.aria':'Leistungen','stage.aria':'Leistungen von Dial Estudio','prev.aria':'Vorherige Leistung','next.aria':'Nächste Leistung',
   'hint':'Maus an den Rand bewegen zum Blättern · auf die Platte klicken zum Öffnen','k.studio':'Das Studio',
   'manifesto':'Ein intimer Raum voller <em>kreativer Energie</em> für die Kunst des Klangs — Sound in voller '+CW('farbe'),
-  'k.artists':'Künstler','artists.h':'Hier gehört','k.contact':'Kontakt','contact.h':'Was nehmen wir auf?',
+  'k.artists':'Künstler','k.brands':'Marken','brands.h':'Marken, mit denen wir gearbeitet haben','artists.h':'Hier gehört','k.contact':'Kontakt','contact.h':'Was nehmen wir auf?',
   'contact.p':'Künstler, Bands, Agenturen, Produzenten und Toningenieure: Erzähl uns von deinem Projekt, und wir antworten mit einem Angebot.',
   'c.mail':'E-Mail','c.studio':'Studio','c.addr':'San Cristóbal, Zone 8, Mixco, Guatemala','c.social':'Social Media',
   'f.name':'Name','f.name.ph':'Dein Name oder Projekt','f.mail':'E-Mail','f.mail.ph':'du@email.com','f.type':'Ich bin',
@@ -592,7 +607,7 @@ T.fr={'doc.title':'Dial Estudio — Le son en COULEUR · Studio audio boutique a
   'chips.aria':'Services','stage.aria':'Services de Dial Estudio','prev.aria':'Service précédent','next.aria':'Service suivant',
   'hint':'Approche la souris des bords pour parcourir · clique sur le disque pour l’ouvrir','k.studio':'Le studio',
   'manifesto':'Un espace intime d’<em>énergie créative</em> pour l’art sonore — le son tout en '+CW('couleur'),
-  'k.artists':'Artistes','artists.h':'Ils ont sonné ici','k.contact':'Contact','contact.h':'Qu’est-ce qu’on enregistre ?',
+  'k.artists':'Artistes','k.brands':'Marques','brands.h':'Les marques avec qui nous avons travaillé','artists.h':'Ils ont sonné ici','k.contact':'Contact','contact.h':'Qu’est-ce qu’on enregistre ?',
   'contact.p':'Artistes, groupes, agences, producteurs et ingénieurs : parle-nous de ton projet et nous te répondrons avec une proposition.',
   'c.mail':'e-mail','c.studio':'studio','c.addr':'San Cristóbal, zone 8, Mixco, Guatemala','c.social':'réseaux',
   'f.name':'Nom','f.name.ph':'Ton nom ou ton projet','f.mail':'E-mail','f.mail.ph':'toi@email.com','f.type':'Je suis',
@@ -609,7 +624,7 @@ T.it={'doc.title':'Dial Estudio — Suono a tutto COLORE · Studio audio boutiqu
   'chips.aria':'Servizi','stage.aria':'Servizi di Dial Estudio','prev.aria':'Servizio precedente','next.aria':'Servizio successivo',
   'hint':'Porta il mouse ai bordi per scorrere · clicca sul disco per aprirlo','k.studio':'Lo studio',
   'manifesto':'Uno spazio intimo di <em>energia creativa</em> per l’arte sonora — suono a tutto '+CW('colore'),
-  'k.artists':'Artisti','artists.h':'Hanno suonato qui','k.contact':'Contatti','contact.h':'Cosa registriamo?',
+  'k.artists':'Artisti','k.brands':'Marchi','brands.h':'I marchi con cui abbiamo lavorato','artists.h':'Hanno suonato qui','k.contact':'Contatti','contact.h':'Cosa registriamo?',
   'contact.p':'Artisti, band, agenzie, produttori e fonici: raccontaci il tuo progetto e ti risponderemo con una proposta.',
   'c.mail':'email','c.studio':'studio','c.addr':'San Cristóbal, zona 8, Mixco, Guatemala','c.social':'social',
   'f.name':'Nome','f.name.ph':'Il tuo nome o progetto','f.mail':'Email','f.mail.ph':'tu@email.com','f.type':'Sono',
@@ -879,6 +894,17 @@ function stopMedia(){ if(W&&playing) W.pause(); const v=document.querySelector('
 
 /* ---------- tracklist, marquee, form ---------- */
 $('#marquee').innerHTML=[...ARTISTS,...ARTISTS].map(a=>`<span>${a}</span>`).join('');
+/* marcas del portafolio de dialestudio.com — w: conserva lo blanco · d: lo oscuro/de color pasa a blanco · sin id: nombre */
+const BRANDS=[['L’Bel','f6e8642cdd434ffb8b2e6ce96ebf4e44~mv2.jpg','d'],['Tortrix','96f5c85a82a6489fb993e4ba81e6d41b~mv2.jpeg','w'],['Maggi','30cbdb85a30c49d98b2e91d5897b638f~mv2.png','d'],
+ ['Bimbo','68512152c0ea432d938c0fc0152fe8af~mv2.jpg','d'],['Visa','3c415c586cf942f4a760482d16293622~mv2.jpg','d'],['Yummies','23793c15664449b58440f0a179c0e63a~mv2.jpeg','w'],
+ ['Tigo','1a30f10372444c77831bdc7a5ffa6adc~mv2.jpg','w'],['Micoope','d93858d9d6b345bfac4cfd71702adcce~mv2.webp','d'],['Quezalteca'],['Perry','41139eeb8ef146ec83ec95f5f260e290~mv2.png','w'],
+ ['Botran','1e2767ebe6e34aa58f0995b65fcca0af~mv2.jpeg','w'],['Bayer','638d4189e2834417957cb53e6ce95508~mv2.jpg','d'],['Prestige','90001b6dc1e6444f94b7d3d38dc009cd~mv2.jpg','d'],
+ ['Salvavidas','a2bf9b6d34cf403cb824955e558d662f~mv2.jpeg','w'],['Cantonesa','f525fd6cb91a487b9fa94d46535cc7c2~mv2.jpeg','w'],['Caña Real'],['L’Italiana','12bdd73d719745a081a792755827c07c~mv2.jpeg','w'],
+ ['Ina','c385020364c34f22aac1eb596864e860~mv2.jpeg','w'],['Cargill','55cf488ac19c4f40bffba67e5b3a9f4d~mv2.png','d'],['Gama','6f527f8b821b4db49f2268f00cfbca6c~mv2.jpg','d'],
+ ['Gati','a6aca9c3a81f4785bc99c7211ce19c2d~mv2.png','w'],['Dogui','0c18cce31e634add9c23f23ca81fff46~mv2.jpeg','w'],['T-Mobile','df4a997c83de4dfdad426f89b690b403~mv2.png','w'],
+ ['Burger King','c950a7d247394032b9aedde13c0dbfb6~mv2.jpg','d'],['Pollo Campero','5e7c6d0893b04e0c89f58e5dfe655ed1~mv2.jpg','d'],['Lay’s','f803d84a088b4783a432af8608b5068e~mv2.jpeg','d'],['Clave','904eaa0aaede444fa6e3bac7678b857c~mv2.png','w']];
+const brandEl=b=>b[1]?`<img class="brand-logo ${b[2]}" src="https://static.wixstatic.com/media/71ed42_${b[1]}/v1/fit/w_400,h_240,q_90/logo.png" alt="${b[0]}" loading="lazy">`:`<span class="brand-name">${b[0]}</span>`;
+$('#brands').innerHTML=[...BRANDS,...BRANDS].map((b,i)=>i<BRANDS.length?brandEl(b):brandEl(b).replace('alt="','aria-hidden="true" alt="')).join('');
 function buildSvcPick(){const on=[...document.querySelectorAll('#svcPick input')].map(x=>x.checked);
 $('#svcPick').innerHTML=S.map((s,i)=>`<input type="checkbox" id="sv${i}" value="${s.title}" style="--c:${s.c}"><label for="sv${i}" style="--c:${s.id==='mix'?'#efe8db':s.c};--k:${s.id==='mix'?'#111':s.k}">${s.title}</label>`).join('');
 [...document.querySelectorAll('#svcPick input')].forEach((x,k)=>x.checked=!!on[k])}
