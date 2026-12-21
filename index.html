@@ -78,15 +78,15 @@ a{color:inherit}
 .track{position:relative;width:100%;height:var(--cover);transform-style:preserve-3d;pointer-events:none;perspective:1300px}
 .track .rec{pointer-events:auto}
 /* Cover flow: el disco activo de frente, los demás inclinados */
-.rec{--t:calc(var(--cover) * .065);position:absolute;left:50%;top:0;width:var(--cover);height:var(--cover);margin-left:calc(var(--cover) / -2);padding:0;border:0;background:none;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .75s var(--ease);will-change:transform}
+.rec{--t:calc(var(--cover) * .0325);position:absolute;left:50%;top:0;width:var(--cover);height:var(--cover);margin-left:calc(var(--cover) / -2);padding:0;border:0;background:none;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .75s var(--ease);will-change:transform}
 /* lomo del disco: caras laterales en 3D con el nombre del servicio */
-.spine{position:absolute;top:0;left:calc(var(--t) / -2);width:var(--t);height:100%;background:var(--c);color:var(--k);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(var(--t) * .45) 0 calc(var(--t) * .3);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset calc(var(--t) * .18) 0 calc(var(--t) * .3) rgba(255,255,255,.12),inset calc(var(--t) * -.25) 0 calc(var(--t) * .4) rgba(0,0,0,.28);transition:filter .6s}
+.spine{position:absolute;top:0;left:calc(var(--t) / -2);width:var(--t);height:100%;background:var(--c);color:var(--k);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--t) * 1.1) 0 calc(var(--t) * 1.4);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset calc(var(--t) * .18) 0 calc(var(--t) * .3) rgba(255,255,255,.12),inset calc(var(--t) * -.25) 0 calc(var(--t) * .4) rgba(0,0,0,.28);transition:filter .6s}
 .rec.is-active .spine{opacity:0;transition:opacity .2s}
 .rec:not(.is-active) .spine{transition:opacity .4s .25s,filter .6s}
 .spine.sl{transform:rotateY(-90deg)}
 .spine.sr{left:calc(100% - var(--t) / 2);transform:rotateY(90deg)}
-.sp-n{font-family:var(--mono);font-size:calc(var(--t) * .34);letter-spacing:.08em;opacity:.8}
-.sp-t{flex:1;display:flex;align-items:center;writing-mode:vertical-rl;font-family:var(--display);font-size:calc(var(--t) * .72);letter-spacing:.08em;white-space:nowrap;line-height:1;margin:calc(var(--t) * .3) 0}
+.sp-n{font-family:var(--mono);font-size:calc(var(--t) * .62);line-height:1.05;writing-mode:vertical-rl;text-orientation:upright;letter-spacing:0;font-weight:500}
+.sp-t{flex:1;display:flex;align-items:flex-end;writing-mode:vertical-rl;font-family:var(--mono);font-size:calc(var(--t) * .5);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;line-height:1;margin-top:calc(var(--t) * 1.2);opacity:.85}
 .spine.sl .sp-t{transform:rotate(180deg)}
 .spine img{width:78%;height:auto}
 .rec.no-t{transition:none!important}
@@ -102,8 +102,8 @@ a{color:inherit}
 
 
 
-.sleeve{position:relative;z-index:2;width:100%;height:100%;border-radius:4px;overflow:hidden;box-shadow:0 40px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
-.sleeve.has-img{border-radius:2.6%;background:#111}
+.sleeve{position:relative;z-index:2;width:100%;height:100%;border-radius:0;overflow:hidden;box-shadow:0 40px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+.sleeve.has-img{border-radius:0;background:#111}
 .cv-img{display:block;width:100%;height:100%;object-fit:cover}
 .sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,transparent 28%,transparent 70%,rgba(0,0,0,.2));pointer-events:none}
 .rec.is-active .vinyl .disc{animation:spin 4s linear infinite}
@@ -716,7 +716,7 @@ const cover=s=>COVER[s.id]?`<div class="sleeve has-img"><img class="cv-img" src=
   <h3 class="cv-title">${s.title.replace(' de ',' de<br>').replace(' & ',' &amp;<br>')}</h3>
   ${s.id==='mix'?`<div class="hex-cluster">${['estudio','sound','music','voice'].map(k=>`<img src="${ICON[k]}" alt="">`).join('')}</div>`:`<img class="hex-badge" src="${ico(s)}" alt="">`}
 </div></div>`;
-const vinyl=s=>`<div class="vinyl" aria-hidden="true"><span class="halo${s.id==='mix'?' halo-mix':''}" style="--c:${s.c}"></span><div class="disc"><div class="label" style="--c:${s.id==='mix'?'#f4efe6':s.c};--k:${s.k}"><img src="${ico(s)}" alt=""><span class="label-play"><i><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i></span></div></div></div>`;
+const vinyl=s=>`<div class="vinyl" aria-hidden="true"><span class="halo${s.id==='mix'?' halo-mix':''}" style="--c:${s.c}"></span><div class="disc"><div class="label" style="--c:${s.id==='mix'?'#f4efe6':s.c};--k:${s.k}"><span class="label-play"><i><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></i></span></div></div></div>`;
 
 /* ---------- cover flow (5 volúmenes, en loop) ---------- */
 const track=$('#track'), stage=$('#stage');
@@ -725,7 +725,7 @@ S.forEach((s,si)=>{
   b.className='rec'; b.dataset.s=si;
   b.setAttribute('aria-label',s.title);
   b.style.setProperty('--c',s.c); b.style.setProperty('--k',s.k);
-  const sp=`<span class="sp-n">${s.code.replace('DIAL·','')}</span><span class="sp-t">${s.title}</span><img src="${ico(s)}" alt="">`;
+  const sp=`<span class="sp-n">${s.code.replace('DIAL·','')}</span><span class="sp-t">${s.title}</span>`;
   b.innerHTML=`<div class="spine sl" aria-hidden="true">${sp}</div><div class="spine sr" aria-hidden="true">${sp}</div>
     <div class="front">${vinyl(s)}${cover(s)}<span class="play-dot" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></div>`;
   track.appendChild(b);
