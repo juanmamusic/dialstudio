@@ -55,6 +55,7 @@ a{color:inherit}
 .chip.on{background:var(--accent);color:#111}
 
 .stage{position:relative;flex:1;display:flex;align-items:center;perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:calc(var(--cover) + 60px)}
+.shelf{position:absolute;inset:0;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .track{display:flex;align-items:center;gap:var(--gap);transition:transform .8s var(--ease);will-change:transform;transform-style:preserve-3d}
 .stage.no-anim .track,.stage.no-anim .rec,.stage.no-anim .rec *{transition:none!important}
 
@@ -95,8 +96,9 @@ a{color:inherit}
 .label-play svg{width:34%;fill:#fff;margin-left:8%}
 .disc .label img{transition:opacity .4s}
 @media (hover:hover) and (pointer:fine){
-  .rec.is-active .vinyl{transform:translateX(calc(var(--peek) * .42))}
-  .rec.is-active:hover .vinyl{transform:translateX(calc(var(--cover) * .47))}
+  .rec.is-active .vinyl{transform:translateX(calc(var(--cover) * .17))}
+  .rec.is-active:hover{width:calc(var(--cover) + var(--peekH))}
+  .rec.is-active:hover .vinyl{transform:translateX(calc(var(--cover) * .44))}
   .rec.is-active .halo{opacity:.45}
   .rec.is-active:hover .halo{opacity:1;transform:scale(1.12);animation:none}
   .rec.is-active:hover .vinyl .disc{animation-duration:1.8s}
@@ -105,8 +107,8 @@ a{color:inherit}
 .label-play i{animation:none}
 /* zonas de borde: el estante avanza al acercar el mouse */
 .edge{position:absolute;top:0;bottom:0;width:26%;z-index:6;pointer-events:none;display:flex;align-items:center;opacity:0;transition:opacity .4s}
-.edge.l{left:0;justify-content:flex-start;padding-left:2vw;background:linear-gradient(90deg,rgba(18,17,15,.75),transparent)}
-.edge.r{right:0;justify-content:flex-end;padding-right:2vw;background:linear-gradient(270deg,rgba(18,17,15,.75),transparent)}
+.edge.l{left:0;justify-content:flex-start;padding-left:2vw}
+.edge.r{right:0;justify-content:flex-end;padding-right:2vw}
 .edge.on{opacity:1}
 .edge span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#111;box-shadow:0 0 40px color-mix(in srgb,var(--accent) 60%,transparent);animation:nudge 1s ease-in-out infinite}
 .edge.l span{--d:-6px}.edge.r span{--d:6px}
@@ -246,6 +248,7 @@ footer img{height:110px;width:auto}
 @media (max-width:767.98px){
   .arrow{bottom:1.2rem;width:44px;height:44px}
   .caption{padding-bottom:5rem}
+  .shelf{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
   .caption .cap-desc{max-width:300px}
   .hero-foot{display:none!important}
   .chip{padding:.4rem .55rem;font-size:.6rem}
@@ -289,7 +292,7 @@ footer img{height:110px;width:auto}
   </div>
 
   <div class="stage" id="stage" aria-roledescription="carrusel" aria-label="Servicios de Dial Estudio">
-    <div class="track" id="track"></div>
+    <div class="shelf"><div class="track" id="track"></div></div>
     <div class="edge l" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></span></div>
     <div class="edge r" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></span></div>
   </div>
@@ -488,7 +491,8 @@ function sizes(){
   const r=document.documentElement.style;
   r.setProperty('--cover',cover+'px');
   r.setProperty('--spine',Math.round(Math.max(26,cover*.11))+'px');
-  r.setProperty('--peek',Math.round(cover*(vw<768?.22:.42))+'px');
+  r.setProperty('--peek',Math.round(cover*(vw<768?.22:.24))+'px');
+  r.setProperty('--peekH',Math.round(cover*.54)+'px');
   return {cover,spine:Math.round(Math.max(26,cover*.11)),gap:vw<768?4:6};
 }
 let dim=sizes();
