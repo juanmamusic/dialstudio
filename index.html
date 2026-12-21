@@ -189,6 +189,12 @@ a{color:inherit}
 .tracks{border-top:1px solid var(--line);margin:1.2rem 0}
 .tracks li{display:flex;gap:1rem;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
 .tracks li span{color:var(--muted);font-family:var(--mono);font-size:.7rem}
+.p-info{display:flex;flex-direction:column}
+.p-main{margin:auto 0}
+@media (min-width:992px){
+  .panel-card{height:min(760px,calc(100svh - 2rem))}
+  .p-row{min-height:100%}
+}
 .p-nav{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:1.6rem;padding-top:1rem}
 .p-nav button{background:none;border:0;color:var(--muted);font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .p-nav button:hover{color:var(--ink)}
@@ -405,9 +411,10 @@ footer img{height:110px;width:auto}
   <div class="panel-bg" data-close></div>
   <div class="panel-card">
     <button class="p-close" data-close aria-label="Cerrar">✕</button>
-    <div class="row g-0 align-items-center p-4 p-md-5" style="position:relative">
-      <div class="col-lg-5 mb-4 mb-lg-0"><div class="p-visual" id="pVisual"></div></div>
-      <div class="col-lg-7 ps-lg-5">
+    <div class="row g-0 p-row p-4 p-md-5" style="position:relative">
+      <div class="col-lg-5 mb-4 mb-lg-0 d-flex align-items-center"><div class="p-visual w-100" id="pVisual"></div></div>
+      <div class="col-lg-7 ps-lg-5 p-info">
+        <div class="p-main">
         <span class="mono p-tag" id="pTag"></span>
         <h2 class="p-title" id="pTitle"></h2>
         <p class="p-desc" id="pDesc"></p>
@@ -417,7 +424,8 @@ footer img{height:110px;width:auto}
           <a class="btn-dial solid" id="pCta" href="#">Solicitar servicio →</a>
           <a class="btn-dial" href="#contacto" data-close>Contactar al estudio</a>
         </div>
-        <div class="p-nav"><button id="pPrev">← anterior</button><button id="pNext">siguiente →</button></div>
+        </div>
+        <div class="p-nav"><button id="pPrev">anterior</button><button id="pNext">siguiente</button></div>
       </div>
     </div>
   </div>
