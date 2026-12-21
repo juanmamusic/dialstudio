@@ -75,7 +75,7 @@ a{color:inherit}
 .stage{position:relative;flex:1;display:flex;align-items:center;padding-bottom:calc(var(--cover) * .3);touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:calc(var(--cover) + 60px)}
 .shelf{position:absolute;top:-220px;bottom:-220px;left:0;right:0;pointer-events:none;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%)}
 .stage.no-anim .rec,.stage.no-anim .rec *{transition:none!important}
-.track{position:relative;width:100%;height:var(--cover);transform-style:preserve-3d;pointer-events:none;perspective:1300px}
+.track{position:relative;width:100%;height:var(--cover);transform-style:preserve-3d;pointer-events:none}
 .track .rec{pointer-events:auto}
 /* Cover flow: el disco activo de frente, los demás inclinados */
 .rec{--t:calc(var(--cover) * .0325);position:absolute;left:50%;top:0;width:var(--cover);height:var(--cover);margin-left:calc(var(--cover) / -2);padding:0;border:0;background:none;color:inherit;cursor:pointer;transform-style:preserve-3d;transition:transform .75s var(--ease);will-change:transform}
@@ -755,7 +755,7 @@ function layout(){
     const z=a?-(C*.54+(a-1)*C*.16):0, ry=a?-sg*64:0;
     if(el._d!==undefined&&Math.abs(el._d-d)>2){el.classList.add('no-t');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('no-t')))}
     el._d=d;
-    el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg)`;
+    el.style.transform=`perspective(1300px) translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg)`;
     el.style.zIndex=10-a;
     el.classList.toggle('is-active',a===0); el.classList.toggle('side',a===1); el.classList.toggle('far',a>=2);
     el.tabIndex=a===0?0:-1; el.setAttribute('aria-current',a===0);
@@ -807,6 +807,9 @@ if(fine){
   });
   stage.addEventListener('mouseleave',()=>setEdge(0,0));
 }
+/* iOS/WebKit: repinta la perspectiva al terminar de cargar */
+const relayout=()=>{dim=sizes();stage.classList.add('no-anim');layout();requestAnimationFrame(()=>requestAnimationFrame(()=>stage.classList.remove('no-anim')))};
+addEventListener('load',relayout); addEventListener('pageshow',relayout); if(document.fonts) document.fonts.ready.then(relayout);
 addEventListener('resize',()=>{dim=sizes();stage.classList.add('no-anim');layout();requestAnimationFrame(()=>stage.classList.remove('no-anim'))});
 
 /* ---------- panel ---------- */
